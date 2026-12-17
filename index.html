@@ -1,0 +1,2451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DermGest" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>DermGest — Gestión de Consultorio Dermatológico y Estético</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg-grad-1: #eef6f5;
+      --bg-grad-2: #e2eff4;
+      --bg-grad-3: #f7f9fc;
+      --surface: rgba(255, 255, 255, 0.72);
+      --surface-strong: rgba(255, 255, 255, 0.88);
+      --surface-2: rgba(241, 247, 249, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.75);
+      --glass-highlight: rgba(255, 255, 255, 0.9);
+      --header-bg: linear-gradient(135deg, rgba(15, 118, 110, 0.88), rgba(17, 94, 89, 0.92));
+      --nav-bg: rgba(255, 255, 255, 0.76);
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: rgba(20, 184, 166, 0.18);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: rgba(15, 23, 42, 0.08);
+      --input-bg: rgba(255, 255, 255, 0.82);
+      --input-border: rgba(15, 23, 42, 0.14);
+      --success: #15803d;
+      --success-bg: rgba(22, 163, 74, 0.16);
+      --warning: #b45309;
+      --warning-bg: rgba(245, 158, 11, 0.18);
+      --danger: #b91c1c;
+      --danger-bg: rgba(220, 38, 38, 0.16);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.07), inset 0 1px 0 var(--glass-highlight);
+      --blur: 22px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    body.theme-dark {
+      --bg-grad-1: #071418;
+      --bg-grad-2: #0c2226;
+      --bg-grad-3: #09111a;
+      --surface: rgba(18, 33, 39, 0.66);
+      --surface-strong: rgba(23, 42, 49, 0.86);
+      --surface-2: rgba(13, 25, 30, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-highlight: rgba(255, 255, 255, 0.18);
+      --header-bg: linear-gradient(135deg, rgba(13, 92, 87, 0.78), rgba(9, 30, 36, 0.88));
+      --nav-bg: rgba(15, 28, 34, 0.74);
+      --primary: #2dd4bf;
+      --primary-dark: #5eead4;
+      --primary-light: rgba(45, 212, 191, 0.16);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --input-bg: rgba(15, 27, 33, 0.72);
+      --input-border: rgba(255, 255, 255, 0.15);
+      --success: #4ade80;
+      --success-bg: rgba(74, 222, 128, 0.16);
+      --warning: #fbbf24;
+      --warning-bg: rgba(251, 191, 36, 0.16);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.18);
+      --shadow: 0 12px 34px rgba(0, 0, 0, 0.42), inset 0 1px 0 var(--glass-highlight);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, var(--bg-grad-1), transparent 48%),
+        radial-gradient(circle at 88% 18%, var(--bg-grad-2), transparent 52%),
+        linear-gradient(180deg, var(--bg-grad-3), var(--bg-grad-1));
+      background-attachment: fixed;
+      color: var(--text);
+      padding-top: calc(68px + var(--safe-top));
+      padding-bottom: calc(88px + var(--safe-bottom));
+      line-height: 1.42;
+      min-height: 100vh;
+      transition: background 0.45s ease, color 0.35s ease;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(var(--blur)) saturate(180%);
+      -webkit-backdrop-filter: blur(var(--blur)) saturate(180%);
+      border-bottom: 1px solid var(--glass-border);
+      color: #fff;
+      padding: calc(10px + var(--safe-top)) 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-btn.muted {
+      background: rgba(220, 38, 38, 0.45);
+      border-color: rgba(254, 202, 202, 0.5);
+    }
+
+    .activation-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(45, 212, 191, 0.28), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(14, 116, 144, 0.35), transparent 50%),
+        linear-gradient(155deg, #07191d 0%, #0f172a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .activation-overlay.hidden {
+      display: none;
+    }
+
+    .activation-box {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 22px;
+      max-width: 410px;
+      width: 100%;
+      padding: 24px 20px;
+      color: #0f172a;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .activation-box h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      color: #115e59;
+    }
+
+    .activation-box p {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .license-error {
+      color: #b91c1c;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 6px;
+      display: none;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .overdue-banner {
+      background: var(--warning-bg);
+      backdrop-filter: blur(var(--blur)) saturate(160%);
+      -webkit-backdrop-filter: blur(var(--blur)) saturate(160%);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .overdue-banner.visible {
+      display: block;
+    }
+
+    .overdue-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--warning);
+      margin-bottom: 8px;
+    }
+
+    .overdue-item {
+      background: var(--surface-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 6px;
+      font-size: 13px;
+    }
+
+    .overdue-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeGlass 0.22s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeGlass {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(var(--blur)) saturate(175%);
+      -webkit-backdrop-filter: blur(var(--blur)) saturate(175%);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--glass-border);
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .step-indicator {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .step-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .step-pill.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .step-pill.done {
+      background: var(--success-bg);
+      border-color: rgba(22, 163, 74, 0.35);
+      color: var(--success);
+    }
+
+    .step-screen {
+      display: none;
+      animation: fadeGlass 0.2s ease;
+    }
+
+    .step-screen.active {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--input-border);
+      font-size: 16px;
+      background: var(--input-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text);
+      font-family: inherit;
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light), inset 0 1px 0 var(--glass-highlight);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .autocomplete-list {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      background: var(--surface-strong);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.2);
+      max-height: 210px;
+      overflow-y: auto;
+      z-index: 30;
+      display: none;
+    }
+
+    .autocomplete-list.open {
+      display: block;
+    }
+
+    .autocomplete-item {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .autocomplete-item:last-child {
+      border-bottom: none;
+    }
+
+    .autocomplete-item:active {
+      background: var(--primary-light);
+    }
+
+    .autocomplete-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 9px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .segmented button.active {
+      background: var(--surface-strong);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), inset 0 1px 0 var(--glass-highlight);
+    }
+
+    .segmented button.active.partial {
+      color: var(--warning);
+      background: var(--warning-bg);
+    }
+
+    .partial-box {
+      background: var(--warning-bg);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .partial-box.open {
+      display: block;
+    }
+
+    .supply-row {
+      display: grid;
+      grid-template-columns: 1fr 74px 36px;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 13px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 9px;
+      width: auto;
+    }
+
+    .btn-success {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-warning {
+      background: #d97706;
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .summary-strip {
+      background: var(--surface-2);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
+    }
+
+    .step-nav-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .kpi {
+      background: var(--surface);
+      backdrop-filter: blur(var(--blur)) saturate(175%);
+      -webkit-backdrop-filter: blur(var(--blur)) saturate(175%);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 13px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .kpi-val {
+      font-size: 18px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-ok { background: var(--success-bg); color: var(--success); }
+    .badge-low { background: var(--warning-bg); color: var(--warning); }
+    .badge-zero { background: var(--danger-bg); color: var(--danger); }
+    .badge-method { background: rgba(2, 132, 199, 0.16); color: var(--primary); }
+
+    .list-item {
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .list-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .list-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      border: 1px solid var(--glass-border);
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text-muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
+    }
+
+    .pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    body.theme-dark .pill.active {
+      color: #062022;
+    }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(var(--blur)) saturate(185%);
+      -webkit-backdrop-filter: blur(var(--blur)) saturate(185%);
+      border-top: 1px solid var(--glass-border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + var(--safe-bottom));
+      box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.12), inset 0 1px 0 var(--glass-highlight);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 5px 2px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-btn svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface-strong);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      max-width: 420px;
+      width: 100%;
+      padding: 18px;
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .modal-card.zero-alert {
+      border: 2px solid var(--danger);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(88px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+<div id="activationOverlay" class="activation-overlay">
+  <div class="activation-box">
+    <h2>Activar Licencia DermGest</h2>
+    <p>Ingresá el código de licencia de pago único asignado a tu consultorio o profesional para habilitar el sistema en este dispositivo.</p>
+    <form id="activationForm" autocomplete="off">
+      <div class="form-group">
+        <label for="licenseHolderInput">Nombre del Consultorio / Profesional</label>
+        <input type="text" id="licenseHolderInput" placeholder="Ej: Consultorio Dermatológico..." required />
+      </div>
+      <div class="form-group">
+        <label for="licenseCodeInput">Código de Licencia</label>
+        <input type="text" id="licenseCodeInput" placeholder="Ej: DERM-2026-001" style="text-transform:uppercase; font-weight:700; letter-spacing:0.05em;" required />
+        <div id="licenseError" class="license-error">Código de licencia inválido. Verificá el formato o consultá con soporte.</div>
+      </div>
+      <button type="submit" class="btn btn-primary">Activar en este Equipo</button>
+    </form>
+    <div style="margin-top:14px; font-size:11px; color:#475569; line-height:1.45;">
+      Licencia de pago único para 1 consultorio / profesional (hasta 2 dispositivos propios). Prohibida su cesión o distribución a terceros.
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="brand">
+    <h1 id="headerAppTitle">DermGest</h1>
+    <span id="headerSubtitle">Gestión de Consultorio Dermatológico y Estético</span>
+  </div>
+  <div class="header-actions">
+    <button type="button" id="btnThemeMode" class="icon-btn" title="Modo automático por horario, claro u oscuro">🌗 Auto</button>
+    <button type="button" id="btnSoundToggle" class="icon-btn" title="Activar o silenciar sonido">🔊 ON</button>
+    <button type="button" id="btnTestSound" class="icon-btn" title="Probar alerta sonora">🔔</button>
+  </div>
+</header>
+
+<main>
+  <div id="overdueBanner" class="overdue-banner">
+    <div class="overdue-header">
+      <span>⏰ Saldos pendientes (+9 hs sin saldar)</span>
+      <span id="overdueCount" class="badge badge-zero">0</span>
+    </div>
+    <div id="overdueList"></div>
+  </div>
+
+  <!-- PESTAÑA REGISTRAR (3 PASOS SUCESIVOS) -->
+  <section id="tab-registro" class="tab-panel active">
+    <div class="card">
+      <div class="card-title">
+        <span>Nueva Atención / Venta</span>
+        <span id="stockAlertBadge" class="badge badge-zero" style="display:none;">Stock 0</span>
+      </div>
+
+      <div class="step-indicator">
+        <div id="stepPill1" class="step-pill active">1. Cliente</div>
+        <div id="stepPill2" class="step-pill">2. Tratamiento y Pago</div>
+        <div id="stepPill3" class="step-pill">3. Notas y Seguimiento</div>
+      </div>
+
+      <form id="saleForm" autocomplete="off">
+        <!-- PASO 1: CLIENTE -->
+        <div id="stepScreen1" class="step-screen active">
+          <div class="form-group">
+            <label for="saleDate">Fecha y Hora</label>
+            <input type="datetime-local" id="saleDate" required />
+          </div>
+
+          <div class="form-group">
+            <label for="clientName">Nombre del cliente (escribí la 1.ª letra para buscar)</label>
+            <input type="text" id="clientName" placeholder="Ej: María Pérez" required />
+            <div id="clientSuggestions" class="autocomplete-list"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="clientContact">Teléfono o mail (opcional)</label>
+            <input type="text" id="clientContact" placeholder="11 1234-5678 o cliente@correo.com" />
+          </div>
+
+          <button type="button" id="btnToStep2" class="btn btn-primary">Guardar y continuar</button>
+        </div>
+
+        <!-- PASO 2: TRATAMIENTO Y PAGO -->
+        <div id="stepScreen2" class="step-screen">
+          <div class="form-group">
+            <label for="treatmentSelect">Tratamiento / Servicio</label>
+            <div class="row-2" style="grid-template-columns: 1fr auto; gap:8px;">
+              <select id="treatmentSelect" required></select>
+              <button type="button" id="btnEditSelectedTreatment" class="btn btn-secondary btn-sm">Editar</button>
+            </div>
+          </div>
+
+          <div class="form-group" id="customTreatmentGroup" style="display:none;">
+            <label for="customTreatment">Nombre del tratamiento personalizado</label>
+            <input type="text" id="customTreatment" placeholder="Ej: Peeling químico combinado" />
+          </div>
+
+          <div class="row-2">
+            <div class="form-group">
+              <label for="amountARS">Importe total Pesos ($ ARS)</label>
+              <input type="number" id="amountARS" min="0" step="100" placeholder="0" inputmode="decimal" />
+            </div>
+            <div class="form-group">
+              <label for="amountUSD">Importe total Dólares (U$S)</label>
+              <input type="number" id="amountUSD" min="0" step="1" placeholder="0" inputmode="decimal" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="paymentMethod">Medio de Pago</label>
+            <select id="paymentMethod" required>
+              <option value="Efectivo Pesos ($ ARS)">Efectivo Pesos ($ ARS)</option>
+              <option value="Efectivo Dólares (U$S)">Efectivo Dólares (U$S)</option>
+              <option value="Transferencia Bancaria">Transferencia Bancaria</option>
+              <option value="Transferencia Virtual Mercado Pago">Transferencia Virtual Mercado Pago</option>
+              <option value="Transferencia Virtual MODO">Transferencia Virtual MODO</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Tipo de Pago</label>
+            <div class="segmented">
+              <button type="button" id="btnPayFull" class="active">Pago Total</button>
+              <button type="button" id="btnPayPartial">Pago Parcial</button>
+            </div>
+
+            <div id="partialBox" class="partial-box">
+              <div style="font-size:12px; font-weight:700; color:var(--warning); margin-bottom:8px;">
+                Monto entregado a la fecha (aviso automático a las 9 hs si queda saldo)
+              </div>
+              <div class="row-2">
+                <div class="form-group" style="margin-bottom:6px;">
+                  <label for="paidARS">Entregado a la fecha ($ ARS)</label>
+                  <input type="number" id="paidARS" min="0" step="100" placeholder="0" inputmode="decimal" />
+                </div>
+                <div class="form-group" style="margin-bottom:6px;">
+                  <label for="paidUSD">Entregado a la fecha (U$S)</label>
+                  <input type="number" id="paidUSD" min="0" step="1" placeholder="0" inputmode="decimal" />
+                </div>
+              </div>
+              <div id="pendingPreview" style="font-size:12px; font-weight:700; color:var(--warning);">
+                Saldo pendiente: $ 0 · U$S 0
+              </div>
+            </div>
+          </div>
+
+          <div class="step-nav-row">
+            <button type="button" id="btnBackToStep1" class="btn btn-secondary">Volver</button>
+            <button type="button" id="btnToStep3" class="btn btn-primary">Guardar y continuar</button>
+          </div>
+        </div>
+
+        <!-- PASO 3: NOTAS Y SEGUIMIENTO -->
+        <div id="stepScreen3" class="step-screen">
+          <div class="form-group">
+            <label for="saleNotes">Nota (opcional)</label>
+            <textarea id="saleNotes" rows="2" placeholder="Observaciones del servicio, lote o indicaciones..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Insumos gastados (se descuentan del stock al finalizar)</label>
+            <div id="suppliesContainer"></div>
+            <button type="button" id="btnAddSupplyRow" class="btn btn-secondary btn-sm">+ Agregar insumo gastado</button>
+          </div>
+
+          <div class="form-group">
+            <label>¿Requiere control?</label>
+            <div class="segmented">
+              <button type="button" id="btnControlNo" class="active">No</button>
+              <button type="button" id="btnControlYes">Sí</button>
+            </div>
+            <div id="controlDateGroup" style="display:none; margin-top:10px;">
+              <label for="controlDate">Fecha de control</label>
+              <input type="date" id="controlDate" />
+            </div>
+          </div>
+
+          <div class="summary-strip" id="liveCalcStrip">
+            <div><strong>Costo insumos:</strong> $ 0 · U$S 0</div>
+            <div><strong>Neto estimado:</strong> $ 0 · U$S 0</div>
+          </div>
+
+          <div class="step-nav-row">
+            <button type="button" id="btnBackToStep2" class="btn btn-secondary">Volver</button>
+            <button type="submit" class="btn btn-primary">Finalizar y guardar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- PESTAÑA BALANCE -->
+  <section id="tab-balance" class="tab-panel">
+    <div class="filter-pills" id="periodFilters">
+      <button class="pill active" data-period="day">Hoy</button>
+      <button class="pill" data-period="week">Últimos 7 días</button>
+      <button class="pill" data-period="month">Este Mes</button>
+      <button class="pill" data-period="all">Histórico Total</button>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Cobrado ($ ARS)</div>
+        <div class="kpi-val" id="kpiRevARS">$ 0</div>
+        <div class="kpi-sub" id="kpiPendARS">Pendiente: $ 0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Cobrado (U$S)</div>
+        <div class="kpi-val" id="kpiRevUSD">U$S 0</div>
+        <div class="kpi-sub" id="kpiPendUSD">Pendiente: U$S 0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Gasto en Insumos</div>
+        <div class="kpi-val" id="kpiCost">$ 0</div>
+        <div class="kpi-sub" id="kpiCostUSD">U$S 0 en insumos</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Clientes / Atenciones</div>
+        <div class="kpi-val" id="kpiCount">0 / 0</div>
+        <div class="kpi-sub" id="kpiNet">Neto ARS: $ 0</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Desglose por Medio de Pago</div>
+      <div id="paymentBreakdown"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Exportar y Respaldar</div>
+      <div class="row-2">
+        <button type="button" id="btnExportCSV" class="btn btn-secondary btn-sm" style="width:100%;">📊 Exportar Excel (.CSV)</button>
+        <button type="button" id="btnExportJSON" class="btn btn-secondary btn-sm" style="width:100%;">💾 Respaldo (.JSON)</button>
+      </div>
+      <div style="margin-top:8px;">
+        <label for="importJSONInput" class="btn btn-secondary btn-sm" style="width:100%; cursor:pointer; text-transform:none;">
+          📂 Restaurar Respaldo (.JSON)
+        </label>
+        <input type="file" id="importJSONInput" accept=".json" style="display:none;" />
+      </div>
+    </div>
+  </section>
+
+  <!-- PESTAÑA HISTORIAL -->
+  <section id="tab-historial" class="tab-panel">
+    <div class="card">
+      <div class="card-title">Historial de Atenciones</div>
+      <div class="form-group">
+        <input type="search" id="historySearch" placeholder="Buscar por cliente, tratamiento o medio de pago..." />
+      </div>
+      <div class="filter-pills" id="historyFilters">
+        <button class="pill active" data-hfilter="all">Todos</button>
+        <button class="pill" data-hfilter="pending">Adeudan (Pago Parcial)</button>
+        <button class="pill" data-hfilter="paid">Saldados</button>
+      </div>
+      <div id="historyList"></div>
+    </div>
+  </section>
+
+  <!-- PESTAÑA STOCK -->
+  <section id="tab-stock" class="tab-panel">
+    <div class="card">
+      <div class="card-title">
+        <span>Stock de Insumos</span>
+        <span id="productCountBadge" class="badge badge-ok">0 / 100</span>
+      </div>
+      <form id="productForm" class="form-group">
+        <input type="hidden" id="editProductId" />
+        <div class="form-group">
+          <label for="prodName">Nombre del producto / insumo</label>
+          <input type="text" id="prodName" placeholder="Ej: Toxina Botulínica 100U / Jeringa 1ml" required />
+        </div>
+        <div class="row-3">
+          <div class="form-group">
+            <label for="prodStock">Stock actual</label>
+            <input type="number" id="prodStock" min="0" step="1" value="10" required inputmode="numeric" />
+          </div>
+          <div class="form-group">
+            <label for="prodMin">Mínimo</label>
+            <input type="number" id="prodMin" min="0" step="1" value="2" required inputmode="numeric" />
+          </div>
+          <div class="form-group">
+            <label for="prodCurrency">Moneda</label>
+            <select id="prodCurrency">
+              <option value="ARS">$ ARS</option>
+              <option value="USD">U$S</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label for="prodCost">Costo unitario</label>
+            <input type="number" id="prodCost" min="0" step="0.01" value="0" required inputmode="decimal" />
+          </div>
+          <div class="form-group" style="display:flex; align-items:flex-end;">
+            <button type="submit" id="btnSaveProduct" class="btn btn-primary">Guardar Insumo</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Inventario Actual</div>
+      <div id="stockList"></div>
+    </div>
+  </section>
+
+  <!-- PESTAÑA CLIENTES Y TRATAMIENTOS -->
+  <section id="tab-pacientes" class="tab-panel">
+    <div class="card">
+      <div class="card-title">
+        <span>Horario Día / Noche y Apariencia</span>
+        <span id="activeThemeBadge" class="badge badge-ok">Claro</span>
+      </div>
+      <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+        En modo <strong>Auto</strong>, el tema cambia automáticamente a oscuro de 19:00 a 06:59 y a claro de 07:00 a 18:59.
+      </div>
+      <form id="themeScheduleForm">
+        <div class="row-3">
+          <div class="form-group">
+            <label for="cfgThemeMode">Modo</label>
+            <select id="cfgThemeMode">
+              <option value="auto">Auto (Horario)</option>
+              <option value="light">Claro</option>
+              <option value="dark">Oscuro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cfgDayStart">Inicio día</label>
+            <input type="time" id="cfgDayStart" value="07:00" required />
+          </div>
+          <div class="form-group">
+            <label for="cfgNightStart">Inicio noche</label>
+            <input type="time" id="cfgNightStart" value="19:00" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-secondary btn-sm" style="width:100%;">Guardar Preferencia de Pantalla</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Datos del Consultorio y Licencia</span>
+        <span id="licenseStatusBadge" class="badge badge-ok">Activa</span>
+      </div>
+      <div id="licenseInfoText" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;"></div>
+      <form id="clinicConfigForm">
+        <div class="form-group">
+          <label for="cfgClinicName">Nombre del consultorio o app</label>
+          <input type="text" id="cfgClinicName" placeholder="Ej: DermGest" />
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label for="cfgDoctorName">Profesional (opcional)</label>
+            <input type="text" id="cfgDoctorName" placeholder="Opcional" />
+          </div>
+          <div class="form-group">
+            <label for="cfgLicense">Matrícula (opcional)</label>
+            <input type="text" id="cfgLicense" placeholder="Opcional" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-secondary btn-sm" style="width:100%;">Guardar Datos del Consultorio</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Base de Clientes</div>
+      <div class="form-group">
+        <input type="search" id="patientSearch" placeholder="Filtrar cliente por nombre..." />
+      </div>
+      <div id="patientsList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Catálogo de Tratamientos</div>
+      <form id="newTreatmentForm" class="row-2" style="margin-bottom:10px;">
+        <input type="text" id="newTreatmentName" placeholder="Nuevo tratamiento..." required />
+        <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">+ Agregar</button>
+      </form>
+      <div id="treatmentsList"></div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="registro">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+    <span>Registrar</span>
+  </button>
+  <button class="nav-btn" data-tab="balance">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    <span>Balance</span>
+  </button>
+  <button class="nav-btn" data-tab="historial">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    <span>Historial</span>
+  </button>
+  <button class="nav-btn" data-tab="stock">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+    <span>Stock</span>
+  </button>
+  <button class="nav-btn" data-tab="pacientes">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <span>Clientes</span>
+  </button>
+</nav>
+
+<div id="zeroStockModal" class="modal-backdrop">
+  <div class="modal-card zero-alert">
+    <div style="display:flex; align-items:center; gap:8px; color:var(--danger); font-weight:800; font-size:17px; margin-bottom:8px;">
+      <span>🚨 ¡Producto sin Stock (0 unidades)!</span>
+    </div>
+    <p id="zeroStockMessage" style="font-size:14px; margin:0 0 14px; color:var(--text);"></p>
+    <button type="button" id="btnCloseZeroModal" class="btn btn-danger">Entendido</button>
+  </div>
+</div>
+
+<div id="editPatientModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="card-title">Editar Cliente</div>
+    <input type="hidden" id="editPatId" />
+    <div class="form-group">
+      <label for="editPatName">Nombre completo</label>
+      <input type="text" id="editPatName" required />
+    </div>
+    <div class="form-group">
+      <label for="editPatPhone">Teléfono o mail</label>
+      <input type="text" id="editPatPhone" />
+    </div>
+    <div class="row-2">
+      <button type="button" id="btnCancelEditPat" class="btn btn-secondary">Cancelar</button>
+      <button type="button" id="btnSaveEditPat" class="btn btn-primary">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+(() => {
+  const STORAGE_KEY = 'dermgest_v7_steps_data';
+  const NINE_HOURS_MS = 9 * 60 * 60 * 1000;
+  const MAX_PRODUCTS = 100;
+
+  const VALID_LICENSE_CODES = [
+    'DERM-2026-001', 'DERM-2026-002', 'DERM-2026-003', 'DERM-2026-004', 'DERM-2026-005',
+    'DERM-2026-006', 'DERM-2026-007', 'DERM-2026-008', 'DERM-2026-009', 'DERM-2026-010',
+    'DERM-PRO-2026'
+  ];
+
+  const DEFAULT_TREATMENTS = [
+    'Consulta Dermatológica Clínica',
+    'Dermatoscopía / Control de Lunares',
+    'Tricoscopía Capilar',
+    'Toxina Botulínica (3 zonas)',
+    'Relleno con Ácido Hialurónico',
+    'Bioestimulador',
+    'Mesoterapia Facial / Capilar',
+    'Plasma Rico en Plaquetas (PRP)',
+    'Peeling Médico',
+    'Enzimas Recombinantes',
+    'Exosomas',
+    'Infiltración / Electrocoagulación / Biopsia'
+  ];
+
+  const DEFAULT_PRODUCTS = [
+    { id: 'p1', name: 'Ampolla Toxina Botulínica 100U', stock: 6, minStock: 2, cost: 145, currency: 'USD' },
+    { id: 'p2', name: 'Jeringa Ácido Hialurónico Reticulado 1ml', stock: 8, minStock: 2, cost: 110, currency: 'USD' },
+    { id: 'p3', name: 'Bioestimulador Dérmico', stock: 4, minStock: 1, cost: 190, currency: 'USD' },
+    { id: 'p4', name: 'Jeringa Insulina 1ml (30G)', stock: 40, minStock: 10, cost: 650, currency: 'ARS' },
+    { id: 'p5', name: 'Jeringa Descartable 3ml', stock: 30, minStock: 10, cost: 420, currency: 'ARS' },
+    { id: 'p6', name: 'Jeringa Descartable 5ml', stock: 25, minStock: 8, cost: 480, currency: 'ARS' },
+    { id: 'p7', name: 'Aguja 30G x 1/2" (unidad)', stock: 50, minStock: 15, cost: 280, currency: 'ARS' },
+    { id: 'p8', name: 'Cánula Flexible 25G x 50mm', stock: 12, minStock: 4, cost: 4500, currency: 'ARS' },
+    { id: 'p9', name: 'Vial Mesoterapia / Activos', stock: 15, minStock: 4, cost: 9500, currency: 'ARS' },
+    { id: 'p10', name: 'Tubo Citrato de Sodio (PRP)', stock: 20, minStock: 5, cost: 1200, currency: 'ARS' }
+  ];
+
+  let state = loadState();
+  let currentStep = 1;
+  let isPartialPayment = false;
+  let requiresControl = false;
+  let activePeriod = 'day';
+  let activeHistoryFilter = 'all';
+  let audioCtx = null;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          license: parsed.license || { activated: false, code: '', holder: '', activatedAt: null },
+          clinic: parsed.clinic || { appName: 'DermGest', doctorName: '', license: '' },
+          themeCfg: parsed.themeCfg || { mode: 'auto', dayStart: '07:00', nightStart: '19:00' },
+          patients: parsed.patients || [],
+          treatments: parsed.treatments || [...DEFAULT_TREATMENTS],
+          products: parsed.products || [...DEFAULT_PRODUCTS],
+          sales: parsed.sales || [],
+          soundEnabled: parsed.soundEnabled !== false
+        };
+      }
+    } catch (e) {}
+    return {
+      license: { activated: false, code: '', holder: '', activatedAt: null },
+      clinic: { appName: 'DermGest', doctorName: '', license: '' },
+      themeCfg: { mode: 'auto', dayStart: '07:00', nightStart: '19:00' },
+      patients: [],
+      treatments: [...DEFAULT_TREATMENTS],
+      products: [...DEFAULT_PRODUCTS],
+      sales: [],
+      soundEnabled: true
+    };
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  // --- NAVEGACIÓN ENTRE LOS 3 PASOS DE REGISTRAR ---
+  function goToStep(stepNum) {
+    currentStep = stepNum;
+    [1, 2, 3].forEach(n => {
+      const screen = document.getElementById('stepScreen' + n);
+      const pill = document.getElementById('stepPill' + n);
+      if (screen) screen.classList.toggle('active', n === stepNum);
+      if (pill) {
+        pill.classList.remove('active', 'done');
+        if (n === stepNum) pill.classList.add('active');
+        else if (n < stepNum) pill.classList.add('done');
+      }
+    });
+    updateLiveSummary();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.getElementById('btnToStep2').addEventListener('click', () => {
+    const nameEl = document.getElementById('clientName');
+    const dateEl = document.getElementById('saleDate');
+    if (!dateEl.value) {
+      dateEl.value = toLocalDatetimeValue(new Date());
+    }
+    if (!nameEl.value.trim()) {
+      nameEl.focus();
+      showToast('Ingresá el nombre del cliente para continuar');
+      return;
+    }
+    goToStep(2);
+  });
+
+  document.getElementById('btnBackToStep1').addEventListener('click', () => goToStep(1));
+
+  document.getElementById('btnToStep3').addEventListener('click', () => {
+    let treatment = treatmentSelect.value;
+    if (treatment === '__CUSTOM__') {
+      const customVal = document.getElementById('customTreatment').value.trim();
+      if (!customVal) {
+        document.getElementById('customTreatment').focus();
+        showToast('Ingresá el nombre del tratamiento');
+        return;
+      }
+    }
+    goToStep(3);
+  });
+
+  document.getElementById('btnBackToStep2').addEventListener('click', () => goToStep(2));
+
+  document.getElementById('btnEditSelectedTreatment').addEventListener('click', () => {
+    const currentVal = treatmentSelect.value;
+    if (!currentVal || currentVal === '__CUSTOM__') return;
+    const edited = prompt('Editar tratamiento:', currentVal);
+    if (edited && edited.trim()) {
+      const clean = edited.trim();
+      const idx = state.treatments.indexOf(currentVal);
+      if (idx !== -1) state.treatments[idx] = clean;
+      saveState();
+      renderTreatments(clean);
+      showToast('Tratamiento actualizado');
+    }
+  });
+
+  // --- CONTROL ¿REQUIERE CONTROL? ---
+  const btnControlNo = document.getElementById('btnControlNo');
+  const btnControlYes = document.getElementById('btnControlYes');
+  const controlDateGroup = document.getElementById('controlDateGroup');
+
+  btnControlNo.addEventListener('click', () => {
+    requiresControl = false;
+    btnControlNo.classList.add('active');
+    btnControlYes.classList.remove('active');
+    controlDateGroup.style.display = 'none';
+  });
+
+  btnControlYes.addEventListener('click', () => {
+    requiresControl = true;
+    btnControlYes.classList.add('active');
+    btnControlNo.classList.remove('active');
+    controlDateGroup.style.display = 'block';
+  });
+
+  // --- TEMA CLARO / OSCURO SEGÚN HORARIO ---
+  function timeToMinutes(hhmm) {
+    const parts = String(hhmm || '07:00').split(':');
+    const h = parseInt(parts[0], 10) || 0;
+    const m = parseInt(parts[1], 10) || 0;
+    return h * 60 + m;
+  }
+
+  function resolveIsDarkTheme() {
+    const mode = (state.themeCfg && state.themeCfg.mode) || 'auto';
+    if (mode === 'dark') return true;
+    if (mode === 'light') return false;
+
+    const now = new Date();
+    const currentMins = now.getHours() * 60 + now.getMinutes();
+    const dayStartMins = timeToMinutes(state.themeCfg.dayStart || '07:00');
+    const nightStartMins = timeToMinutes(state.themeCfg.nightStart || '19:00');
+
+    if (dayStartMins < nightStartMins) {
+      return !(currentMins >= dayStartMins && currentMins < nightStartMins);
+    }
+    return currentMins >= nightStartMins || currentMins < dayStartMins;
+  }
+
+  function applyTheme() {
+    const isDark = resolveIsDarkTheme();
+    document.body.classList.toggle('theme-dark', isDark);
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', isDark ? '#0b1e24' : '#0f766e');
+    }
+
+    const mode = (state.themeCfg && state.themeCfg.mode) || 'auto';
+    const hdrBtn = document.getElementById('btnThemeMode');
+    if (hdrBtn) {
+      if (mode === 'auto') hdrBtn.textContent = isDark ? '🌗 Auto (Noche)' : '🌗 Auto (Día)';
+      else if (mode === 'dark') hdrBtn.textContent = '🌙 Oscuro';
+      else hdrBtn.textContent = '☀️ Claro';
+    }
+
+    const badge = document.getElementById('activeThemeBadge');
+    if (badge) badge.textContent = isDark ? 'Oscuro' : 'Claro';
+
+    const sel = document.getElementById('cfgThemeMode');
+    const dInp = document.getElementById('cfgDayStart');
+    const nInp = document.getElementById('cfgNightStart');
+    if (sel) sel.value = mode;
+    if (dInp) dInp.value = state.themeCfg.dayStart || '07:00';
+    if (nInp) nInp.value = state.themeCfg.nightStart || '19:00';
+  }
+
+  document.getElementById('btnThemeMode').addEventListener('click', () => {
+    const order = ['auto', 'light', 'dark'];
+    const idx = order.indexOf(state.themeCfg.mode || 'auto');
+    state.themeCfg.mode = order[(idx + 1) % order.length];
+    saveState();
+    applyTheme();
+    showToast(`Modo de pantalla: ${state.themeCfg.mode === 'auto' ? 'Automático por horario' : state.themeCfg.mode === 'dark' ? 'Oscuro' : 'Claro'}`);
+  });
+
+  document.getElementById('themeScheduleForm').addEventListener('submit', e => {
+    e.preventDefault();
+    state.themeCfg = {
+      mode: document.getElementById('cfgThemeMode').value,
+      dayStart: document.getElementById('cfgDayStart').value || '07:00',
+      nightStart: document.getElementById('cfgNightStart').value || '19:00'
+    };
+    saveState();
+    applyTheme();
+    showToast('Preferencia de horario guardada');
+  });
+
+  // --- VALIDACIÓN DE LICENCIA ---
+  function isValidLicenseCode(code) {
+    const clean = String(code || '').trim().toUpperCase();
+    return VALID_LICENSE_CODES.includes(clean) || /^DERM-\d{4}-[A-Z0-9]{3,8}$/.test(clean);
+  }
+
+  function checkActivationGate() {
+    const overlay = document.getElementById('activationOverlay');
+    if (state.license && state.license.activated) {
+      overlay.classList.add('hidden');
+      const infoEl = document.getElementById('licenseInfoText');
+      if (infoEl) {
+        const dt = state.license.activatedAt ? new Date(state.license.activatedAt).toLocaleDateString('es-AR') : '';
+        infoEl.textContent = `Código: ${state.license.code} · Titular: ${state.license.holder || 'Consultorio'} (Activada: ${dt} · Máx. 2 dispositivos)`;
+      }
+    } else {
+      overlay.classList.remove('hidden');
+    }
+  }
+
+  document.getElementById('activationForm').addEventListener('submit', e => {
+    e.preventDefault();
+    unlockAudio();
+    const holder = document.getElementById('licenseHolderInput').value.trim();
+    const code = document.getElementById('licenseCodeInput').value.trim().toUpperCase();
+    const errEl = document.getElementById('licenseError');
+
+    if (!isValidLicenseCode(code)) {
+      errEl.style.display = 'block';
+      return;
+    }
+
+    errEl.style.display = 'none';
+    state.license = { activated: true, code, holder, activatedAt: Date.now() };
+    if (holder && (!state.clinic.appName || state.clinic.appName === 'DermGest')) {
+      state.clinic.appName = holder;
+    }
+    saveState();
+    checkActivationGate();
+    renderAll();
+    showToast('Licencia activada correctamente');
+  });
+
+  function applyClinicHeader() {
+    const appName = (state.clinic && state.clinic.appName) ? state.clinic.appName.trim() : 'DermGest';
+    const docName = (state.clinic && state.clinic.doctorName) ? state.clinic.doctorName.trim() : '';
+    const lic = (state.clinic && state.clinic.license) ? state.clinic.license.trim() : '';
+    document.getElementById('headerAppTitle').textContent = appName || 'DermGest';
+    let sub = 'Gestión de Consultorio Dermatológico y Estético';
+    if (docName && lic) sub = `${docName} · Mat. ${lic}`;
+    else if (docName) sub = docName;
+    else if (lic) sub = `Mat. ${lic}`;
+    document.getElementById('headerSubtitle').textContent = sub;
+
+    document.getElementById('cfgClinicName').value = appName;
+    document.getElementById('cfgDoctorName').value = docName;
+    document.getElementById('cfgLicense').value = lic;
+  }
+
+  document.getElementById('clinicConfigForm').addEventListener('submit', e => {
+    e.preventDefault();
+    state.clinic = {
+      appName: document.getElementById('cfgClinicName').value.trim() || 'DermGest',
+      doctorName: document.getElementById('cfgDoctorName').value.trim(),
+      license: document.getElementById('cfgLicense').value.trim()
+    };
+    saveState();
+    applyClinicHeader();
+    showToast('Datos del consultorio guardados');
+  });
+
+  function unlockAudio() {
+    if (!audioCtx) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass) audioCtx = new AudioContextClass();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  ['touchstart', 'click'].forEach(evt => {
+    document.addEventListener(evt, unlockAudio, { passive: true });
+  });
+
+  function playAlertSound(type = 'zero') {
+    if (!state.soundEnabled) return;
+    unlockAudio();
+    if (!audioCtx) return;
+
+    const now = audioCtx.currentTime;
+    const notes = type === 'zero'
+      ? [880, 660, 880, 523.25]
+      : [587.33, 783.99, 987.77];
+
+    notes.forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type === 'zero' ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+
+      gain.gain.setValueAtTime(0.001, now + idx * 0.16);
+      gain.gain.exponentialRampToValueAtTime(0.32, now + idx * 0.16 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.15);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now + idx * 0.16);
+      osc.stop(now + idx * 0.16 + 0.16);
+    });
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  function formatARS(val) {
+    return '$ ' + (Number(val) || 0).toLocaleString('es-AR', { maximumFractionDigits: 0 });
+  }
+
+  function formatUSD(val) {
+    return 'U$S ' + (Number(val) || 0).toLocaleString('es-AR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  }
+
+  function toLocalDatetimeValue(date) {
+    const pad = n => String(n).padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  }
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      renderAll();
+    });
+  });
+
+  const btnSoundToggle = document.getElementById('btnSoundToggle');
+  function updateSoundBtn() {
+    btnSoundToggle.textContent = state.soundEnabled ? '🔊 ON' : '🔇 OFF';
+    btnSoundToggle.classList.toggle('muted', !state.soundEnabled);
+  }
+  btnSoundToggle.addEventListener('click', () => {
+    state.soundEnabled = !state.soundEnabled;
+    saveState();
+    updateSoundBtn();
+    if (state.soundEnabled) playAlertSound('reminder');
+  });
+  document.getElementById('btnTestSound').addEventListener('click', () => {
+    playAlertSound('zero');
+    showToast('Probando aviso sonoro de stock cero');
+  });
+
+  const clientInput = document.getElementById('clientName');
+  const clientContactInput = document.getElementById('clientContact');
+  const suggestionsBox = document.getElementById('clientSuggestions');
+
+  clientInput.addEventListener('input', () => {
+    const q = clientInput.value.trim().toLowerCase();
+    if (!q) {
+      suggestionsBox.classList.remove('open');
+      return;
+    }
+    const matches = state.patients.filter(p => p.name.toLowerCase().startsWith(q) || p.name.toLowerCase().includes(q));
+    if (!matches.length) {
+      suggestionsBox.classList.remove('open');
+      return;
+    }
+    suggestionsBox.innerHTML = matches.slice(0, 8).map(p => {
+      const lastSale = [...state.sales].reverse().find(s => s.patientName.toLowerCase() === p.name.toLowerCase());
+      const meta = lastSale
+        ? `Último: ${lastSale.treatment} (${new Date(lastSale.date).toLocaleDateString('es-AR')})`
+        : 'Cliente registrado';
+      return `<div class="autocomplete-item" data-name="${escapeHtml(p.name)}" data-phone="${escapeHtml(p.phone || '')}">
+        <strong>${escapeHtml(p.name)}</strong>
+        <span class="autocomplete-meta">${escapeHtml(meta)}</span>
+      </div>`;
+    }).join('');
+    suggestionsBox.classList.add('open');
+  });
+
+  suggestionsBox.addEventListener('click', e => {
+    const item = e.target.closest('.autocomplete-item');
+    if (!item) return;
+    clientInput.value = item.dataset.name;
+    if (item.dataset.phone) clientContactInput.value = item.dataset.phone;
+    suggestionsBox.classList.remove('open');
+  });
+
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#clientName') && !e.target.closest('#clientSuggestions')) {
+      suggestionsBox.classList.remove('open');
+    }
+  });
+
+  const btnPayFull = document.getElementById('btnPayFull');
+  const btnPayPartial = document.getElementById('btnPayPartial');
+  const partialBox = document.getElementById('partialBox');
+
+  btnPayFull.addEventListener('click', () => {
+    isPartialPayment = false;
+    btnPayFull.classList.add('active');
+    btnPayPartial.classList.remove('active', 'partial');
+    partialBox.classList.remove('open');
+    updateLiveSummary();
+  });
+
+  btnPayPartial.addEventListener('click', () => {
+    isPartialPayment = true;
+    btnPayPartial.classList.add('active', 'partial');
+    btnPayFull.classList.remove('active');
+    partialBox.classList.add('open');
+    updateLiveSummary();
+  });
+
+  const suppliesContainer = document.getElementById('suppliesContainer');
+
+  function createSupplyRow() {
+    const row = document.createElement('div');
+    row.className = 'supply-row';
+    const options = state.products.map(p =>
+      `<option value="${p.id}">${escapeHtml(p.name)} (Stock: ${p.stock})</option>`
+    ).join('');
+    row.innerHTML = `
+      <select class="sup-prod">
+        <option value="">-- Seleccionar insumo --</option>
+        ${options}
+      </select>
+      <input type="number" class="sup-qty" min="1" step="1" value="1" inputmode="numeric" />
+      <button type="button" class="btn btn-danger btn-sm" style="padding:10px 0;">✕</button>
+    `;
+    row.querySelector('button').addEventListener('click', () => {
+      row.remove();
+      updateLiveSummary();
+    });
+    row.querySelector('.sup-prod').addEventListener('change', updateLiveSummary);
+    row.querySelector('.sup-qty').addEventListener('input', updateLiveSummary);
+    suppliesContainer.appendChild(row);
+  }
+
+  document.getElementById('btnAddSupplyRow').addEventListener('click', createSupplyRow);
+
+  ['amountARS', 'amountUSD', 'paidARS', 'paidUSD'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateLiveSummary);
+  });
+
+  function getSelectedSupplies() {
+    const items = [];
+    suppliesContainer.querySelectorAll('.supply-row').forEach(row => {
+      const prodId = row.querySelector('.sup-prod').value;
+      const qty = parseInt(row.querySelector('.sup-qty').value, 10) || 0;
+      if (prodId && qty > 0) {
+        const prod = state.products.find(p => p.id === prodId);
+        if (prod) {
+          items.push({
+            productId: prod.id,
+            name: prod.name,
+            qty,
+            unitCost: prod.cost,
+            currency: prod.currency
+          });
+        }
+      }
+    });
+    return items;
+  }
+
+  function updateLiveSummary() {
+    const totalARS = parseFloat(document.getElementById('amountARS').value) || 0;
+    const totalUSD = parseFloat(document.getElementById('amountUSD').value) || 0;
+
+    if (isPartialPayment) {
+      const pARS = parseFloat(document.getElementById('paidARS').value) || 0;
+      const pUSD = parseFloat(document.getElementById('paidUSD').value) || 0;
+      const remARS = Math.max(0, totalARS - pARS);
+      const remUSD = Math.max(0, totalUSD - pUSD);
+      document.getElementById('pendingPreview').textContent =
+        `Saldo pendiente: ${formatARS(remARS)} · ${formatUSD(remUSD)}`;
+    }
+
+    const sups = getSelectedSupplies();
+    let costARS = 0;
+    let costUSD = 0;
+    sups.forEach(s => {
+      if (s.currency === 'USD') costUSD += s.unitCost * s.qty;
+      else costARS += s.unitCost * s.qty;
+    });
+
+    const netARS = totalARS - costARS;
+    const netUSD = totalUSD - costUSD;
+    document.getElementById('liveCalcStrip').innerHTML = `
+      <div><strong>Costo insumos:</strong> ${formatARS(costARS)} · ${formatUSD(costUSD)}</div>
+      <div><strong>Neto estimado:</strong> ${formatARS(netARS)} · ${formatUSD(netUSD)}</div>
+    `;
+  }
+
+  const treatmentSelect = document.getElementById('treatmentSelect');
+  treatmentSelect.addEventListener('change', () => {
+    document.getElementById('customTreatmentGroup').style.display =
+      treatmentSelect.value === '__CUSTOM__' ? 'block' : 'none';
+  });
+
+  // --- FINALIZAR Y GUARDAR (DESCUENTA STOCK AL FINALIZAR) ---
+  document.getElementById('saleForm').addEventListener('submit', e => {
+    e.preventDefault();
+    unlockAudio();
+
+    const clientName = clientInput.value.trim();
+    const clientContact = clientContactInput.value.trim();
+    if (!clientName) {
+      goToStep(1);
+      clientInput.focus();
+      return;
+    }
+
+    let treatment = treatmentSelect.value;
+    if (treatment === '__CUSTOM__') {
+      treatment = document.getElementById('customTreatment').value.trim() || 'Tratamiento personalizado';
+      if (!state.treatments.includes(treatment)) {
+        state.treatments.push(treatment);
+      }
+    }
+
+    const totalARS = parseFloat(document.getElementById('amountARS').value) || 0;
+    const totalUSD = parseFloat(document.getElementById('amountUSD').value) || 0;
+    const paymentMethod = document.getElementById('paymentMethod').value;
+    const saleDateVal = document.getElementById('saleDate').value;
+    const saleTimestamp = saleDateVal ? new Date(saleDateVal).getTime() : Date.now();
+
+    let paidARS = totalARS;
+    let paidUSD = totalUSD;
+    if (isPartialPayment) {
+      paidARS = parseFloat(document.getElementById('paidARS').value) || 0;
+      paidUSD = parseFloat(document.getElementById('paidUSD').value) || 0;
+    }
+
+    const pendingARS = Math.max(0, totalARS - paidARS);
+    const pendingUSD = Math.max(0, totalUSD - paidUSD);
+    const hasDebt = isPartialPayment && (pendingARS > 0 || pendingUSD > 0);
+
+    let existingPat = state.patients.find(p => p.name.toLowerCase() === clientName.toLowerCase());
+    if (!existingPat) {
+      state.patients.push({
+        id: 'pat_' + Date.now(),
+        name: clientName,
+        phone: clientContact,
+        createdAt: Date.now()
+      });
+    } else if (clientContact) {
+      existingPat.phone = clientContact;
+    }
+
+    const usedSupplies = getSelectedSupplies();
+    const zeroStockProducts = [];
+
+    usedSupplies.forEach(item => {
+      const prod = state.products.find(p => p.id === item.productId);
+      if (prod) {
+        const prevStock = prod.stock;
+        prod.stock = Math.max(0, prod.stock - item.qty);
+        if (prod.stock === 0 && prevStock > 0) {
+          zeroStockProducts.push(prod.name);
+        }
+      }
+    });
+
+    const controlDateVal = requiresControl ? document.getElementById('controlDate').value : '';
+
+    const sale = {
+      id: 'sale_' + Date.now(),
+      patientName: clientName,
+      patientPhone: clientContact,
+      treatment,
+      date: saleTimestamp,
+      totalARS,
+      totalUSD,
+      paidARS,
+      paidUSD,
+      pendingARS,
+      pendingUSD,
+      isPartial: hasDebt,
+      paymentMethod,
+      supplies: usedSupplies,
+      notes: document.getElementById('saleNotes').value.trim(),
+      requiresControl,
+      controlDate: controlDateVal || '',
+      reminderBaseTime: saleTimestamp,
+      lastAlertedAt: 0
+    };
+
+    state.sales.push(sale);
+    saveState();
+
+    document.getElementById('saleForm').reset();
+    document.getElementById('saleDate').value = toLocalDatetimeValue(new Date());
+    suppliesContainer.innerHTML = '';
+    btnPayFull.click();
+    btnControlNo.click();
+    goToStep(1);
+    updateLiveSummary();
+    renderAll();
+    showToast('Atención guardada. Listo para el próximo cliente');
+
+    if (zeroStockProducts.length > 0) {
+      triggerZeroStockAlert(zeroStockProducts);
+    }
+  });
+
+  function triggerZeroStockAlert(productNames) {
+    playAlertSound('zero');
+    document.getElementById('zeroStockMessage').innerHTML =
+      `Los siguientes insumos llegaron a <strong>0 unidades en stock</strong>:<br><br>• <strong>${productNames.map(escapeHtml).join('</strong><br>• <strong>')}</strong><br><br>Recordá reponerlos a la brevedad.`;
+    document.getElementById('zeroStockModal').classList.add('open');
+  }
+
+  document.getElementById('btnCloseZeroModal').addEventListener('click', () => {
+    document.getElementById('zeroStockModal').classList.remove('open');
+  });
+
+  function checkOverduePartialPayments(playSoundIfNew = false) {
+    const now = Date.now();
+    const overdueSales = state.sales.filter(s =>
+      s.isPartial && (s.pendingARS > 0 || s.pendingUSD > 0) &&
+      (now - (s.reminderBaseTime || s.date)) >= NINE_HOURS_MS
+    );
+
+    const banner = document.getElementById('overdueBanner');
+    const list = document.getElementById('overdueList');
+    document.getElementById('overdueCount').textContent = overdueSales.length;
+
+    if (overdueSales.length === 0) {
+      banner.classList.remove('visible');
+      list.innerHTML = '';
+      return;
+    }
+
+    banner.classList.add('visible');
+    let shouldBeep = false;
+
+    list.innerHTML = overdueSales.map(s => {
+      const hoursElapsed = Math.floor((now - s.date) / (1000 * 60 * 60));
+      if (playSoundIfNew && (!s.lastAlertedAt || (now - s.lastAlertedAt) >= NINE_HOURS_MS)) {
+        s.lastAlertedAt = now;
+        shouldBeep = true;
+      }
+      const debtStr = [
+        s.pendingARS > 0 ? formatARS(s.pendingARS) : '',
+        s.pendingUSD > 0 ? formatUSD(s.pendingUSD) : ''
+      ].filter(Boolean).join(' + ');
+
+      return `
+        <div class="overdue-item">
+          <div><strong>${escapeHtml(s.patientName)}</strong> · ${escapeHtml(s.treatment)}</div>
+          <div style="color:var(--warning); font-weight:700; margin-top:2px;">
+            Adeuda: ${debtStr} (hace ${hoursElapsed} hs · ${escapeHtml(s.paymentMethod)})
+          </div>
+          <div class="overdue-actions">
+            <button type="button" class="btn btn-success btn-sm" onclick="window.settleSale('${s.id}')">✓ Saldar Deuda</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="window.copyReminderMsg('${s.id}')">📋 Copiar aviso</button>
+            <button type="button" class="btn btn-warning btn-sm" onclick="window.snoozeSale('${s.id}')">Posponer 9 hs</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    if (shouldBeep) {
+      saveState();
+      playAlertSound('reminder');
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification('DermGest: Saldo pendiente (+9 hs)', {
+            body: `${overdueSales.length} cliente(s) con pago parcial sin saldar.`
+          });
+        } catch (e) {}
+      }
+    }
+  }
+
+  window.settleSale = function(saleId) {
+    const sale = state.sales.find(s => s.id === saleId);
+    if (!sale) return;
+    sale.paidARS = sale.totalARS;
+    sale.paidUSD = sale.totalUSD;
+    sale.pendingARS = 0;
+    sale.pendingUSD = 0;
+    sale.isPartial = false;
+    saveState();
+    renderAll();
+    showToast(`Pago de ${sale.patientName} saldado por completo`);
+  };
+
+  window.snoozeSale = function(saleId) {
+    const sale = state.sales.find(s => s.id === saleId);
+    if (!sale) return;
+    sale.reminderBaseTime = Date.now();
+    saveState();
+    checkOverduePartialPayments(false);
+    showToast('Aviso pospuesto por 9 horas');
+  };
+
+  window.copyReminderMsg = function(saleId) {
+    const sale = state.sales.find(s => s.id === saleId);
+    if (!sale) return;
+    const debtStr = [
+      sale.pendingARS > 0 ? formatARS(sale.pendingARS) : '',
+      sale.pendingUSD > 0 ? formatUSD(sale.pendingUSD) : ''
+    ].filter(Boolean).join(' y ');
+    const clinicLabel = (state.clinic && state.clinic.appName) ? state.clinic.appName : 'el consultorio';
+    const text = `Hola ${sale.patientName}, te recordamos desde ${clinicLabel} que quedó un saldo pendiente de ${debtStr} correspondiente a ${sale.treatment}. ¡Muchas gracias!`;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => showToast('Mensaje copiado para WhatsApp'));
+    } else {
+      showToast('No se pudo copiar automáticamente');
+    }
+  };
+
+  document.querySelectorAll('#periodFilters .pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('#periodFilters .pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      activePeriod = pill.dataset.period;
+      renderBalance();
+    });
+  });
+
+  function filterSalesByPeriod(period) {
+    const now = new Date();
+    const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const sevenDaysAgo = startOfDay - 6 * 24 * 60 * 60 * 1000;
+    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+
+    return state.sales.filter(s => {
+      if (period === 'day') return s.date >= startOfDay;
+      if (period === 'week') return s.date >= sevenDaysAgo;
+      if (period === 'month') return s.date >= startOfMonth;
+      return true;
+    });
+  }
+
+  function renderBalance() {
+    const sales = filterSalesByPeriod(activePeriod);
+    let revARS = 0, revUSD = 0, pendARS = 0, pendUSD = 0, costARS = 0, costUSD = 0;
+    const uniquePatients = new Set();
+    const byMethod = {};
+
+    sales.forEach(s => {
+      revARS += Number(s.paidARS) || 0;
+      revUSD += Number(s.paidUSD) || 0;
+      pendARS += Number(s.pendingARS) || 0;
+      pendUSD += Number(s.pendingUSD) || 0;
+      uniquePatients.add(s.patientName.trim().toLowerCase());
+
+      if (!byMethod[s.paymentMethod]) {
+        byMethod[s.paymentMethod] = { ars: 0, usd: 0, count: 0 };
+      }
+      byMethod[s.paymentMethod].ars += Number(s.paidARS) || 0;
+      byMethod[s.paymentMethod].usd += Number(s.paidUSD) || 0;
+      byMethod[s.paymentMethod].count += 1;
+
+      (s.supplies || []).forEach(sup => {
+        if (sup.currency === 'USD') costUSD += sup.unitCost * sup.qty;
+        else costARS += sup.unitCost * sup.qty;
+      });
+    });
+
+    document.getElementById('kpiRevARS').textContent = formatARS(revARS);
+    document.getElementById('kpiPendARS').textContent = `Pendiente: ${formatARS(pendARS)}`;
+    document.getElementById('kpiRevUSD').textContent = formatUSD(revUSD);
+    document.getElementById('kpiPendUSD').textContent = `Pendiente: ${formatUSD(pendUSD)}`;
+    document.getElementById('kpiCost').textContent = formatARS(costARS);
+    document.getElementById('kpiCostUSD').textContent = `${formatUSD(costUSD)} en insumos`;
+    document.getElementById('kpiCount').textContent = `${uniquePatients.size} / ${sales.length}`;
+    document.getElementById('kpiNet').textContent = `Neto ARS: ${formatARS(revARS - costARS)}`;
+
+    const breakdownEl = document.getElementById('paymentBreakdown');
+    const methods = Object.keys(byMethod);
+    if (!methods.length) {
+      breakdownEl.innerHTML = '<div style="color:var(--text-muted); font-size:13px;">Sin movimientos en este período.</div>';
+    } else {
+      breakdownEl.innerHTML = methods.map(m => `
+        <div class="list-item" style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-weight:700; font-size:13px;">${escapeHtml(m)}</div>
+            <div style="font-size:11px; color:var(--text-muted);">${byMethod[m].count} operación(es)</div>
+          </div>
+          <div style="text-align:right; font-weight:700; font-size:13px;">
+            <div>${formatARS(byMethod[m].ars)}</div>
+            <div style="color:var(--primary);">${formatUSD(byMethod[m].usd)}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+
+  document.getElementById('historySearch').addEventListener('input', renderHistory);
+  document.querySelectorAll('#historyFilters .pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('#historyFilters .pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      activeHistoryFilter = pill.dataset.hfilter;
+      renderHistory();
+    });
+  });
+
+  function renderHistory() {
+    const q = document.getElementById('historySearch').value.trim().toLowerCase();
+    const listEl = document.getElementById('historyList');
+
+    const filtered = [...state.sales].reverse().filter(s => {
+      if (activeHistoryFilter === 'pending' && !s.isPartial) return false;
+      if (activeHistoryFilter === 'paid' && s.isPartial) return false;
+      if (!q) return true;
+      return (
+        s.patientName.toLowerCase().includes(q) ||
+        s.treatment.toLowerCase().includes(q) ||
+        s.paymentMethod.toLowerCase().includes(q)
+      );
+    });
+
+    if (!filtered.length) {
+      listEl.innerHTML = '<div style="color:var(--text-muted); font-size:13px;">No hay atenciones registradas con ese filtro.</div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(s => {
+      const dateStr = new Date(s.date).toLocaleString('es-AR', {
+        day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit'
+      });
+      const statusBadge = s.isPartial
+        ? `<span class="badge badge-low">Pago Parcial · Debe ${s.pendingARS > 0 ? formatARS(s.pendingARS) : ''} ${s.pendingUSD > 0 ? formatUSD(s.pendingUSD) : ''}</span>`
+        : `<span class="badge badge-ok">Saldado</span>`;
+
+      const supsText = (s.supplies && s.supplies.length)
+        ? `Insumos: ${s.supplies.map(x => `${x.qty}x ${x.name}`).join(', ')}`
+        : 'Sin insumos descontados';
+
+      const controlText = s.requiresControl
+        ? ` · Control: ${s.controlDate || 'Pendiente de fecha'}`
+        : '';
+
+      return `
+        <div class="list-item">
+          <div class="list-top">
+            <div>
+              <strong style="font-size:14px;">${escapeHtml(s.patientName)}</strong>
+              <div style="font-size:12px; color:var(--primary); font-weight:600;">${escapeHtml(s.treatment)}</div>
+              <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${dateStr}${escapeHtml(controlText)}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-weight:800; font-size:13px;">${formatARS(s.paidARS)} / ${formatUSD(s.paidUSD)}</div>
+              <span class="badge badge-method" style="margin-top:3px;">${escapeHtml(s.paymentMethod)}</span>
+            </div>
+          </div>
+          <div style="margin-top:6px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between;">
+            ${statusBadge}
+            <div style="display:flex; gap:6px;">
+              ${s.isPartial ? `<button type="button" class="btn btn-success btn-sm" onclick="window.settleSale('${s.id}')">Saldar Deuda</button>` : ''}
+              <button type="button" class="btn btn-secondary btn-sm" onclick="window.deleteSale('${s.id}')">Eliminar</button>
+            </div>
+          </div>
+          <div style="font-size:11px; color:var(--text-muted); margin-top:5px;">${escapeHtml(supsText)}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  window.deleteSale = function(saleId) {
+    if (!confirm('¿Eliminar este registro del historial?')) return;
+    state.sales = state.sales.filter(s => s.id !== saleId);
+    saveState();
+    renderAll();
+    showToast('Registro eliminado');
+  };
+
+  document.getElementById('productForm').addEventListener('submit', e => {
+    e.preventDefault();
+    unlockAudio();
+
+    const editId = document.getElementById('editProductId').value;
+    const name = document.getElementById('prodName').value.trim();
+    const stock = Math.max(0, parseInt(document.getElementById('prodStock').value, 10) || 0);
+    const minStock = Math.max(0, parseInt(document.getElementById('prodMin').value, 10) || 0);
+    const currency = document.getElementById('prodCurrency').value;
+    const cost = Math.max(0, parseFloat(document.getElementById('prodCost').value) || 0);
+
+    if (!name) return;
+
+    if (editId) {
+      const prod = state.products.find(p => p.id === editId);
+      if (prod) {
+        prod.name = name;
+        prod.stock = stock;
+        prod.minStock = minStock;
+        prod.currency = currency;
+        prod.cost = cost;
+      }
+      document.getElementById('editProductId').value = '';
+      document.getElementById('btnSaveProduct').textContent = 'Guardar Insumo';
+    } else {
+      if (state.products.length >= MAX_PRODUCTS) {
+        alert('Alcanzaste el límite máximo de 100 productos en stock.');
+        return;
+      }
+      state.products.push({ id: 'p_' + Date.now(), name, stock, minStock, currency, cost });
+    }
+
+    document.getElementById('productForm').reset();
+    document.getElementById('prodStock').value = 10;
+    document.getElementById('prodMin').value = 2;
+    saveState();
+    renderAll();
+    showToast('Insumo guardado');
+
+    if (stock === 0) triggerZeroStockAlert([name]);
+  });
+
+  window.editProduct = function(id) {
+    const p = state.products.find(x => x.id === id);
+    if (!p) return;
+    document.getElementById('editProductId').value = p.id;
+    document.getElementById('prodName').value = p.name;
+    document.getElementById('prodStock').value = p.stock;
+    document.getElementById('prodMin').value = p.minStock;
+    document.getElementById('prodCurrency').value = p.currency;
+    document.getElementById('prodCost').value = p.cost;
+    document.getElementById('btnSaveProduct').textContent = 'Actualizar Insumo';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.adjustStock = function(id, delta) {
+    unlockAudio();
+    const p = state.products.find(x => x.id === id);
+    if (!p) return;
+    const prev = p.stock;
+    p.stock = Math.max(0, p.stock + delta);
+    saveState();
+    renderAll();
+    if (p.stock === 0 && prev > 0) triggerZeroStockAlert([p.name]);
+  };
+
+  window.deleteProduct = function(id) {
+    if (!confirm('¿Eliminar este producto del inventario?')) return;
+    state.products = state.products.filter(p => p.id !== id);
+    saveState();
+    renderAll();
+    showToast('Producto eliminado');
+  };
+
+  function renderStock() {
+    document.getElementById('productCountBadge').textContent = `${state.products.length} / ${MAX_PRODUCTS}`;
+    const zeroCount = state.products.filter(p => p.stock === 0).length;
+    const topBadge = document.getElementById('stockAlertBadge');
+    if (zeroCount > 0) {
+      topBadge.style.display = 'inline-block';
+      topBadge.textContent = `${zeroCount} sin stock (0)`;
+    } else {
+      topBadge.style.display = 'none';
+    }
+
+    const listEl = document.getElementById('stockList');
+    if (!state.products.length) {
+      listEl.innerHTML = '<div style="color:var(--text-muted); font-size:13px;">No hay insumos cargados.</div>';
+      return;
+    }
+
+    listEl.innerHTML = state.products.map(p => {
+      let badge = `<span class="badge badge-ok">Stock: ${p.stock}</span>`;
+      if (p.stock === 0) badge = `<span class="badge badge-zero">AGOTADO (0)</span>`;
+      else if (p.stock <= p.minStock) badge = `<span class="badge badge-low">Stock bajo: ${p.stock}</span>`;
+
+      const unitPrice = p.currency === 'USD' ? formatUSD(p.cost) : formatARS(p.cost);
+      return `
+        <div class="list-item">
+          <div class="list-top">
+            <div>
+              <strong style="font-size:14px;">${escapeHtml(p.name)}</strong>
+              <div style="font-size:12px; color:var(--text-muted);">Costo unit.: ${unitPrice} · Mín: ${p.minStock}</div>
+            </div>
+            <div>${badge}</div>
+          </div>
+          <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="window.adjustStock('${p.id}', -1)">-1</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="window.adjustStock('${p.id}', 1)">+1</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="window.editProduct('${p.id}')">Editar</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="window.deleteProduct('${p.id}')">Borrar</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  document.getElementById('patientSearch').addEventListener('input', renderPatients);
+
+  function renderPatients() {
+    const q = document.getElementById('patientSearch').value.trim().toLowerCase();
+    const listEl = document.getElementById('patientsList');
+    const filtered = state.patients.filter(p => p.name.toLowerCase().includes(q));
+
+    if (!filtered.length) {
+      listEl.innerHTML = '<div style="color:var(--text-muted); font-size:13px;">No hay clientes registrados aún.</div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(p => {
+      const visits = state.sales.filter(s => s.patientName.toLowerCase() === p.name.toLowerCase());
+      return `
+        <div class="list-item" style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <strong style="font-size:14px;">${escapeHtml(p.name)}</strong>
+            <div style="font-size:12px; color:var(--text-muted);">
+              ${p.phone ? escapeHtml(p.phone) + ' · ' : ''}${visits.length} atención(es)
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="window.openEditPatient('${p.id}')">Editar</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  window.openEditPatient = function(id) {
+    const p = state.patients.find(x => x.id === id);
+    if (!p) return;
+    document.getElementById('editPatId').value = p.id;
+    document.getElementById('editPatName').value = p.name;
+    document.getElementById('editPatPhone').value = p.phone || '';
+    document.getElementById('editPatientModal').classList.add('open');
+  };
+
+  document.getElementById('btnCancelEditPat').addEventListener('click', () => {
+    document.getElementById('editPatientModal').classList.remove('open');
+  });
+
+  document.getElementById('btnSaveEditPat').addEventListener('click', () => {
+    const id = document.getElementById('editPatId').value;
+    const newName = document.getElementById('editPatName').value.trim();
+    const newPhone = document.getElementById('editPatPhone').value.trim();
+    if (!newName) return;
+    const p = state.patients.find(x => x.id === id);
+    if (p) {
+      const oldName = p.name;
+      p.name = newName;
+      p.phone = newPhone;
+      state.sales.forEach(s => {
+        if (s.patientName.toLowerCase() === oldName.toLowerCase()) {
+          s.patientName = newName;
+          s.patientPhone = newPhone;
+        }
+      });
+    }
+    saveState();
+    document.getElementById('editPatientModal').classList.remove('open');
+    renderAll();
+    showToast('Datos del cliente actualizados');
+  });
+
+  document.getElementById('newTreatmentForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const val = document.getElementById('newTreatmentName').value.trim();
+    if (!val) return;
+    if (!state.treatments.includes(val)) {
+      state.treatments.push(val);
+      saveState();
+      renderTreatments();
+      showToast('Tratamiento agregado');
+    }
+    document.getElementById('newTreatmentName').value = '';
+  });
+
+  window.deleteTreatment = function(idx) {
+    state.treatments.splice(idx, 1);
+    saveState();
+    renderTreatments();
+  };
+
+  function renderTreatments(selectedValue = '') {
+    const prevSelected = selectedValue || treatmentSelect.value;
+    treatmentSelect.innerHTML =
+      state.treatments.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('') +
+      `<option value="__CUSTOM__">+ Otro tratamiento personalizado...</option>`;
+    if (prevSelected && [...treatmentSelect.options].some(o => o.value === prevSelected)) {
+      treatmentSelect.value = prevSelected;
+    }
+
+    document.getElementById('treatmentsList').innerHTML = state.treatments.map((t, idx) => `
+      <div class="list-item" style="display:flex; justify-content:space-between; align-items:center; padding:8px 0;">
+        <span style="font-size:13px;">${escapeHtml(t)}</span>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="window.deleteTreatment(${idx})">✕</button>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('btnExportCSV').addEventListener('click', () => {
+    const headers = [
+      'Fecha', 'Cliente', 'Telefono o Mail', 'Tratamiento', 'Medio de Pago',
+      'Total ARS', 'Cobrado ARS', 'Pendiente ARS',
+      'Total USD', 'Cobrado USD', 'Pendiente USD', 'Estado', 'Requiere Control', 'Fecha Control', 'Insumos', 'Notas'
+    ];
+    const rows = state.sales.map(s => [
+      new Date(s.date).toLocaleString('es-AR'),
+      s.patientName,
+      s.patientPhone || '',
+      s.treatment,
+      s.paymentMethod,
+      s.totalARS,
+      s.paidARS,
+      s.pendingARS,
+      s.totalUSD,
+      s.paidUSD,
+      s.pendingUSD,
+      s.isPartial ? 'Pago Parcial' : 'Saldado',
+      s.requiresControl ? 'Si' : 'No',
+      s.controlDate || '',
+      (s.supplies || []).map(x => `${x.qty}x ${x.name}`).join(' | '),
+      s.notes || ''
+    ]);
+    const csv = [headers, ...rows]
+      .map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))
+      .join('
+');
+    downloadFile(csv, `DermGest_Ventas_${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv;charset=utf-8;');
+  });
+
+  document.getElementById('btnExportJSON').addEventListener('click', () => {
+    downloadFile(
+      JSON.stringify(state, null, 2),
+      `DermGest_Respaldo_${new Date().toISOString().slice(0, 10)}.json`,
+      'application/json'
+    );
+  });
+
+  document.getElementById('importJSONInput').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const imported = JSON.parse(ev.target.result);
+        if (imported && Array.isArray(imported.sales)) {
+          state = {
+            license: state.license,
+            clinic: imported.clinic || state.clinic,
+            themeCfg: imported.themeCfg || state.themeCfg,
+            patients: imported.patients || [],
+            treatments: imported.treatments || [...DEFAULT_TREATMENTS],
+            products: imported.products || [...DEFAULT_PRODUCTS],
+            sales: imported.sales || [],
+            soundEnabled: imported.soundEnabled !== false
+          };
+          saveState();
+          renderAll();
+          showToast('Respaldo restaurado correctamente');
+        }
+      } catch (err) {
+        alert('El archivo seleccionado no es un respaldo válido.');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  function downloadFile(content, filename, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderAll() {
+    applyTheme();
+    checkActivationGate();
+    applyClinicHeader();
+    updateSoundBtn();
+    renderTreatments();
+    renderBalance();
+    renderHistory();
+    renderStock();
+    renderPatients();
+    checkOverduePartialPayments(false);
+  }
+
+  document.getElementById('saleDate').value = toLocalDatetimeValue(new Date());
+  if ('Notification' in window && Notification.permission === 'default') {
+    Notification.requestPermission().catch(() => {});
+  }
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  goToStep(1);
+  renderAll();
+  checkOverduePartialPayments(true);
+  setInterval(() => {
+    applyTheme();
+    checkOverduePartialPayments(true);
+  }, 60 * 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      applyTheme();
+      checkOverduePartialPayments(true);
+    }
+  });
+})();
+</script>
+</body>
+</html>
